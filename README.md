@@ -20,3 +20,7 @@ cp .env.example .env    # Supabase and service keys
 npm install
 npm run dev
 ```
+
+## Secrets and environment
+
+`run_migration.js` now reads `SUPABASE_SERVICE_ROLE_KEY` and `find-missing-venues.js` reads `GOOGLE_MAPS_API_KEY` from the environment, instead of values written into the files (Nov 17). Removing a value from the latest commit does not remove it from git history, so any key that was committed earlier should be treated as exposed until it is rotated.
